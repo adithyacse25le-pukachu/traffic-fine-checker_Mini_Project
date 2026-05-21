@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Panel
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo-section">
+
+            👮 Traffic Police Admin Panel
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/report">Reports</a>
+
+        </div>
+
+    </nav>
+
+    <div class="admin-container">
+
+        <div class="admin-card">
+
+            <h1>
+
+                Add Fine Record
+
+            </h1>
+
+            <input
+                type="text"
+                id="vehicle_no"
+                placeholder="Vehicle Number"
+            >
+
+            <input
+                type="text"
+                id="owner_name"
+                placeholder="Owner Name"
+            >
+
+            <input
+                type="text"
+                id="violation"
+                placeholder="Violation"
+            >
+
+            <input
+                type="number"
+                id="fine_amount"
+                placeholder="Fine Amount"
+            >
+
+            <button onclick="submitFine()">
+
+                Submit Fine
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function submitFine() {
+
+            fetch('/add_fine', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    vehicle_no:
+                    document.getElementById("vehicle_no").value,
+
+                    owner_name:
+                    document.getElementById("owner_name").value,
+
+                    violation:
+                    document.getElementById("violation").value,
+
+                    fine_amount:
+                    document.getElementById("fine_amount").value
+
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                alert(data.message);
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

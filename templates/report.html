@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Traffic Fine Reports
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo-section">
+
+            📄 Traffic Fine Reports
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/admin">Admin Panel</a>
+
+        </div>
+
+    </nav>
+
+    <div class="report-container">
+
+        <h1 class="report-title">
+
+            All Traffic Violations
+
+        </h1>
+
+        <table class="report-table">
+
+            <tr>
+
+                <th>Vehicle</th>
+
+                <th>Owner</th>
+
+                <th>Violation</th>
+
+                <th>Amount</th>
+
+                <th>Date</th>
+
+            </tr>
+
+            {% for fine in fines %}
+
+            <tr>
+
+                <td>{{ fine.vehicle_no }}</td>
+
+                <td>{{ fine.owner_name }}</td>
+
+                <td>{{ fine.violation }}</td>
+
+                <td>₹{{ fine.fine_amount }}</td>
+
+                <td>{{ fine.date }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>

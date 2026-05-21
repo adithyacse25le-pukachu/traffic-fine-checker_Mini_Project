@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Fine Details
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo-section">
+
+            🚦 Traffic Fine System
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+
+            <a href="/report">Reports</a>
+
+        </div>
+
+    </nav>
+
+    <div class="details-container">
+
+        <div class="details-card">
+
+            <div class="details-header">
+
+                🚓 Traffic Fine Details
+
+            </div>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+
+                    <span class="detail-title">
+
+                        Owner Name
+
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ fine.owner_name }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-title">
+
+                        Vehicle Number
+
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ fine.vehicle_no }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-title">
+
+                        Violation
+
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ fine.violation }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-title">
+
+                        Fine Amount
+
+                    </span>
+
+                    <span class="detail-value">
+
+                        ₹{{ fine.fine_amount }}
+
+                    </span>
+
+                </div>
+
+                <div class="detail-box">
+
+                    <span class="detail-title">
+
+                        Date
+
+                    </span>
+
+                    <span class="detail-value">
+
+                        {{ fine.date }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <a href="/download_pdf/{{ fine.vehicle_no }}">
+
+                <button class="download-btn">
+
+                    📄 Download Official PDF
+
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
